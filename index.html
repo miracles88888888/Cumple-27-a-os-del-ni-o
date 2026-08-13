@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para José Antonio ❤️</title>
+<style>
+:root{
+  --bg:#070812;--panel:#101321;--panel2:#151a2b;--text:#f8f3f6;
+  --muted:#a9a4ae;--pink:#ff6fae;--pink2:#ff9bc8;--purple:#9b87ff;
+  --line:rgba(255,255,255,.1);--shadow:0 25px 80px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body{overflow:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.screen{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(255,111,174,.16),transparent 35%),#070812;
+}
+.container{width:min(1000px,92vw);margin:auto}
+.center{text-align:center}
+.heart-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.float-heart{position:absolute;bottom:-60px;color:var(--pink2);opacity:0;animation:floatUp linear forwards;text-shadow:0 0 18px rgba(255,111,174,.55)}
+@keyframes floatUp{0%{transform:translate3d(0,0,0) rotate(0deg) scale(.7);opacity:0}12%{opacity:.8}100%{transform:translate3d(var(--dx),-115vh,0) rotate(var(--rot)) scale(var(--scale));opacity:0}}
+
+.card,.terminal{
+  background:linear-gradient(145deg,rgba(18,22,36,.94),rgba(9,11,19,.94));
+  border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+}
+.terminal{overflow:hidden}
+.termbar{height:40px;display:flex;align-items:center;gap:7px;padding:0 15px;background:#0c0f18;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%;background:#777}
+.dot.r{background:#ff5d68}.dot.y{background:#ffc85a}.dot.g{background:#55d987}
+.termname{margin-left:8px;color:#777;font:12px monospace}
+.termbody{padding:42px}
+.prompt,.pink{color:var(--pink)}
+.muted,.comment{color:var(--muted)}
+.badge,.tag{display:inline-block;padding:7px 12px;border:1px solid rgba(255,111,174,.3);border-radius:999px;color:var(--pink2);font:11px monospace;letter-spacing:1.5px}
+h1,h2{margin:15px 0}
+h1{font-size:clamp(3rem,8vw,6.5rem);line-height:.95;letter-spacing:-4px}
+h2{font-size:clamp(2rem,5vw,4rem);letter-spacing:-2px}
+.subtitle,.lead{color:var(--muted);font-size:clamp(1rem,2vw,1.2rem);line-height:1.8}
+.btn{
+  border:1px solid rgba(255,111,174,.45);background:linear-gradient(135deg,#ff5f9e,#9b70ff);
+  color:white;padding:13px 22px;border-radius:12px;font-weight:800;box-shadow:0 10px 30px rgba(255,95,158,.18);
+  transition:.25s transform,.25s box-shadow,.25s opacity;margin:6px
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(255,95,158,.28)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.secondary{background:transparent;border-color:var(--line);box-shadow:none}
+.note{margin-top:15px;color:var(--muted);font-size:.9rem;min-height:22px}
+#noBtn{transition:left .16s ease,top .16s ease,transform .16s ease}
+
+#welcome{z-index:20}
+#welcome .terminal{position:relative;z-index:2;max-width:850px}
+#welcome h1{font-size:clamp(3rem,8vw,6rem)}
+#welcome .termbody{padding:55px 35px}
+
+#countdown{z-index:15}
+.count{font:700 clamp(3rem,10vw,7rem) monospace;color:white;text-shadow:0 0 30px rgba(255,111,174,.4)}
+.count-label{font:11px monospace;color:var(--muted);letter-spacing:3px}
+
+#app{position:fixed;inset:0;overflow:hidden}
+.page{position:absolute;inset:0;overflow:auto;padding:55px 0 70px;display:none;opacity:0;transform:translateX(50px)}
+.page.active{display:block;animation:pageIn .65s cubic-bezier(.2,.8,.2,1) forwards}
+.page.leaving{display:block;animation:pageOut .45s ease forwards}
+@keyframes pageIn{to{opacity:1;transform:none}}
+@keyframes pageOut{to{opacity:0;transform:translateX(-50px)}}
+.wipe{position:fixed;inset:0;z-index:100;pointer-events:none;transform:translateX(100%);background:linear-gradient(135deg,#080a12,#171024)}
+.wipe.run{animation:wipe .9s cubic-bezier(.77,0,.18,1)}
+@keyframes wipe{0%{transform:translateX(100%)}45%{transform:translateX(0)}55%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+.story-card{max-width:850px;margin:35px auto;padding:45px}
+.story-card p{font-size:1.08rem;line-height:1.95;color:#e9e4e8;margin:0 0 24px}
+.story-title{font:12px monospace;color:var(--pink);letter-spacing:2px}
+.quote{border-left:2px solid var(--pink);padding-left:20px;color:#fff;font-style:italic}
+
+.sky-page{background:radial-gradient(circle at 50% 35%,#171a4b 0,#090b20 42%,#02030b 100%)}
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;opacity:.65;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+.shooting{position:absolute;width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff,#ffb9dc);border-radius:99px;transform:rotate(28deg);opacity:0;animation:shoot 1.2s ease-out forwards;box-shadow:0 0 10px #fff}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(28deg)}12%{opacity:1}100%{opacity:0;transform:translate(-320px,250px) rotate(28deg)}}
+
+.terminal-box{max-width:850px;margin:30px auto;padding:35px;font:15px/1.8 monospace}
+.type-line{min-height:1.8em}
+.cursor{display:inline-block;width:8px;height:1em;background:var(--pink);vertical-align:-2px;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+
+.date-inputs{display:flex;justify-content:center;align-items:center;gap:8px;margin:20px 0}
+.date-inputs input{width:78px;padding:13px 6px;text-align:center;background:#070910;color:#fff;border:1px solid var(--line);border-radius:10px;font:700 20px monospace;outline:none}
+.date-inputs input:last-of-type{width:105px}
+.date-inputs span{color:var(--muted);font-size:22px}
+.lock{font-size:55px;margin:10px}
+
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:25px auto}
+.key{padding:16px;border:1px solid var(--line);background:#101523;color:white;border-radius:10px;font:700 18px monospace}
+.key:hover{border-color:var(--pink);transform:translateY(-2px)}
+.code-display{font:700 25px monospace;letter-spacing:8px;color:var(--pink2);min-height:38px}
+
+.final-page{background:radial-gradient(circle at 50% 40%,rgba(255,111,174,.16),transparent 35%),#080912}
+.final-heart{font-size:85px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+
+@media(max-width:650px){
+  .termbody{padding:30px 20px}.story-card{padding:28px 20px}
+  .story-card p{font-size:1rem;line-height:1.8}
+  .date-inputs input{width:65px}.date-inputs input:last-of-type{width:85px}
+}
+
+/* ---------- ROMANTIC POLISH ---------- */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:150;opacity:.18;
+  background-image:radial-gradient(rgba(255,255,255,.7) .5px,transparent .5px);
+  background-size:24px 24px;mix-blend-mode:soft-light;
+}
+.screen .container,.page .container{position:relative;z-index:2}
+.card,.terminal{
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.story-card{
+  position:relative;overflow:hidden;
+  border-color:rgba(255,255,255,.12);
+}
+.story-card::before{
+  content:"";position:absolute;inset:-2px;pointer-events:none;
+  background:radial-gradient(circle at 0 0,rgba(255,111,174,.13),transparent 32%),
+             radial-gradient(circle at 100% 100%,rgba(155,135,255,.11),transparent 30%);
+}
+.story-card>*{position:relative}
+.story-card p:first-of-type::first-letter{color:var(--pink2);font-size:1.35em}
+.chapter{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+  color:var(--pink2);font:11px monospace;letter-spacing:2px;text-transform:uppercase
+}
+.chapter::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(255,111,174,.45),transparent)}
+.glow-title{text-shadow:0 0 35px rgba(255,111,174,.28)}
+.memories{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0
+}
+.memory-pill{
+  padding:16px;border:1px solid var(--line);border-radius:15px;
+  background:rgba(255,255,255,.025);text-align:center;color:#ddd
+}
+.memory-pill b{display:block;color:var(--pink2);font-size:1.2rem;margin-bottom:4px}
+.scroll-hint{margin-top:24px;color:#777;font:10px monospace;letter-spacing:2px}
+#puzzlePage .story-card{max-width:760px}
+.puzzle-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:25px
+}
+.puzzle{
+  width:min(330px,82vw);aspect-ratio:1;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;
+  padding:5px;border-radius:18px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,111,174,.25);
+  box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 40px rgba(255,111,174,.08);
+}
+.tile{
+  border:0;border-radius:12px;background:
+    linear-gradient(145deg,rgba(255,111,174,.28),rgba(155,135,255,.24)),
+    #15192a;
+  color:white;font:700 23px monospace;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+  transition:.2s transform,.2s background,.2s box-shadow;
+}
+.tile:not(.empty):hover{transform:scale(.96);box-shadow:0 0 18px rgba(255,111,174,.2)}
+.tile.empty{background:rgba(255,255,255,.025);cursor:default;box-shadow:none}
+.puzzle-status{min-height:28px;color:var(--muted);font:13px monospace}
+.puzzle-progress{width:min(330px,82vw);height:5px;background:#171a27;border-radius:99px;overflow:hidden}
+.puzzle-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple));transition:.35s;width:0}
+.success-badge{
+  display:none;margin:6px 0;padding:9px 14px;border-radius:999px;
+  background:rgba(255,111,174,.1);border:1px solid rgba(255,111,174,.3);color:var(--pink2)
+}
+.success-badge.show{display:inline-block;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.romantic-divider{display:flex;align-items:center;gap:14px;margin:35px 0;color:#777}
+.romantic-divider::before,.romantic-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(255,111,174,.3))}
+.final-message{
+  max-width:700px;margin:25px auto;padding:25px;border:1px solid var(--line);
+  border-radius:18px;background:rgba(255,255,255,.025)
+}
+@media(max-width:650px){.memories{grid-template-columns:1fr}.story-card{border-radius:18px}}
+</style>
+</head>
+<body>
+
+<div class="wipe" id="wipe"></div>
+
+<!-- PANTALLA INICIAL -->
+<section class="screen" id="readyScreen">
+  <div class="heart-layer" id="startHearts"></div>
+  <div class="container">
+    <div class="terminal">
+      <div class="termbar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="termname">love@birthday:~</span></div>
+      <div class="termbody center">
+        <div class="badge">// private_message.exe</div>
+        <div style="font-size:58px;margin-top:18px">💌</div>
+        <h1>¿Estás listo?</h1>
+        <p class="subtitle">Lo que estás a punto de abrir contiene recuerdos,<br>amor y una cantidad preocupante de cursilería.</p>
+        <div style="margin-top:30px">
+          <button class="btn" id="yesBtn">Sí cariño. ❤️</button>
+          <button class="btn secondary" id="noBtn">Todavía no 😭</button>
+        </div>
+        <div class="note" id="noHint"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUENTA ATRÁS -->
+<section class="screen hidden" id="countdown">
+  <div class="heart-layer" id="countHearts"></div>
+  <div class="container center">
+    <div class="badge">// initializing_birthday.exe</div>
+    <h2>Hasta tu día, mi amor.</h2>
+    <div class="count" id="countValue">--:--:--:--</div>
+    <div class="count-label">DÍAS · HORAS · MINUTOS · SEGUNDOS</div>
+    <p class="subtitle" id="countMessage">Preparando una pequeña sorpresa...</p>
+    <button class="btn" id="enterPreview">♡ abrir sorpresa</button>
+  </div>
+</section>
+
+<!-- BIENVENIDA / ENTRAR -->
+<section class="screen hidden" id="welcome">
+  <div class="container">
+    <div class="terminal">
+      <div class="termbar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="termname">birthday.exe</span></div>
+      <div class="termbody center">
+        <div class="badge">&lt;birthday_protocol /&gt;</div>
+        <h1>Para ti, José Antonio.</h1>
+        <p class="subtitle">He preparado algo que no necesita compilación.<br>Solo necesitas abrirlo con el corazón.</p>
+        <button class="btn" id="enterBtn">▶ ENTRAR</button>
+        <p class="note">audio recomendado: sí 🎧</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="app" class="hidden">
+
+  <!-- 1 -->
+  <section class="page active" id="page1">
+    <div class="container">
+      <div class="story-card card">
+        <div class="chapter"><span>// carta_para_ti.txt</span></div>
+        <h2 class="glow-title">Mi Amor,</h2>
+        <p>Hoy es un día muy especial, hoy cumples 27 años y aunque llevamos 2 años (que se dice pronto), hemos pasado tantas cosas juntos que siento como si cada momento que he vivido anteriormente hubiera estado destinado desde siempre a acabar contigo.</p>
+        <p>Cada día a tu lado es un regalo maravilloso y quiero que sepas cuánto significas para mí.</p>
+        <p>La vida a veces parece un juego como esa aplicación llena de gente que “va a lo que va” o “simplemente quiere divertirse” donde nos acabamos encontrando con una suerte tan pero taaan grande.</p>
+        <p>Quién me iba a decir que en tan poco tiempo, me llenarías de tanto amor, de tantas ganas de aprender y de mejorar, de ganas de comerme el mundo junto a ti…</p>
+        <div class="memories">
+          <div class="memory-pill"><b>02 años</b>de nosotros</div>
+          <div class="memory-pill"><b>∞ risas</b>compartidas</div>
+          <div class="memory-pill"><b>01 historia</b>que acaba de empezar</div>
+        </div>
+        <div class="center"><button class="btn next" data-next="page2">continuar →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="page" id="page2">
+    <div class="container">
+      <div class="story-card card">
+        <div class="story-title">// memory_02</div>
+        <p>Contigo he aprendido que el tiempo va rápido, que no para y que lo verdaderamente importante es la intensidad con la que vivimos cada momento, de cómo lo aprovechamos y a ti te quiero aprovechar siempre (jiji).</p>
+        <p>Mi gran pero pequeñito ángel, has llenado mi vida de luz, de imaginación y de un cielo entero.</p>
+        <p>Me has otorgado montones de risas compartidas (no vamos nunca a olvidar el gran momento <span class="pink">“¡Madre mía! ¿¡Pero qué es eso!? ¡Vaya cojonazos!”</span>) y de esos pequeños detalles que van haciendo que todos los días sean únicos y especiales (por mucho que repitas tus bromas 20 veces).</p>
+        <div class="center"><button class="btn next" data-next="page3">siguiente →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="page" id="page3">
+    <div class="container">
+      <div class="story-card card">
+        <div class="story-title">// connection.exe</div>
+        <p>Tenemos una conexión especial que no se puede describir con palabras. Es curioso cómo, a pesar de todo lo que llevamos juntos, has logrado convertirte en una parte esencial de mi vida.</p>
+        <p>Junto a ti me siento más completa y los momentos de alegría se multiplican. Cada día es una nueva oportunidad para descubrir algo maravilloso que no sabía y que me lo expliques con tanta pasión que aunque no me guste, te escuche encantada al ver tus ojos brillando mientras hablas (aunque a veces no lo parezca).</p>
+        <div class="center"><button class="btn next" data-next="page4">✨ continuar →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="page" id="page4">
+    <div class="container">
+      <div class="story-card card">
+        <div class="story-title">// love_is_real</div>
+        <p>Me has mostrado que el amor no se mide en simples palabras, sino en los actos que demuestran lo que pensamos y realmente sentimos.</p>
+        <p>Se mide en la capacidad de hacernos sentir completos, de saber que, sin importar cuánto tiempo pase, lo que estamos construyendo con tanto esfuerzo es fuerte, real y, sobre todo, sincero.</p>
+        <p>Contigo he descubierto lo que significa el verdadero amor, una relación sincera, sana y real. La ternura de tus palabras, la calidez de tus abrazos y tus gestos de amor me alegran por completo.</p>
+        <div class="center"><button class="btn next" data-next="stars">🌌 continuar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 PERSEIDAS -->
+  <section class="page sky-page" id="stars">
+    <div class="sky" id="sky"></div>
+    <div class="container">
+      <div class="story-card card" style="background:rgba(8,10,25,.78);position:relative;z-index:2">
+        <div class="story-title">// memory_08_2024</div>
+        <h2>La noche de las estrellas.</h2>
+        <p>Uno de los recuerdos más bonitos que tengo y tendré contigo será aquella noche bajo el cielo estrellado, cuando nos encontrábamos viendo las Perseidas.</p>
+        <p>El silencio de la noche se llenaba con nuestras respiraciones, risas y el sonido residual de la discoteca de mi pueblo, mientras observábamos las estrellas cruzar el cielo.</p>
+        <p>Justo en el instante en que una estrella fugaz iluminó el firmamento, te acercaste a mi oído y me preguntaste si quería ser tu novia...</p>
+        <p class="quote">A lo cual yo respondí girándome con una gran sonrisa aceptando. Fue un momento simple pero perfecto, en el que todo pareció alinearse.</p>
+        <p>Mi gran y preciosa película, a la cual yo no podría haber imaginado una forma más hermosa de comenzar nuestra historia juntos.</p>
+        <div class="center"><button class="btn next" data-next="page6">☄️ continuar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="page" id="page6">
+    <div class="container">
+      <div class="story-card card">
+        <div class="story-title">// proud_of_you</div>
+        <p>Hoy no solo estamos celebrando el día en el que mi querida Marisa te parió, sino también la gran persona que eres.</p>
+        <p>Eres todo lo que podría haber soñado, y mucho más (aunque obviamente tengamos nuestros roces, discusiones y diferencias).</p>
+        <p>Tienes una inteligencia sumada a una curiosidad inmensa que admiro profundamente, una nobleza que me inspira cada día a ser mejor, y un corazón tan, pero taaan grande que a veces me asombra lo mucho que puedes amar y sentir por la gente aunque sea ajena a ti.</p>
+        <div class="center"><button class="btn next" data-next="page7">siguiente →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="page" id="page7">
+    <div class="container">
+      <div class="story-card card">
+        <div class="story-title">// future.exe</div>
+        <p>Estoy muy orgullosa de todo lo que estás consiguiendo por ti mismo. Sé lo mucho que te esfuerzas por aprender, ser mejor y evolucionar tanto como estudiante y como hombre.</p>
+        <p>Aunque todavía nos queda mucho camino por delante siempre estaré ahí para apoyarte siempre que lo necesites y ayudarte a decidir en lo que pueda y necesites (que sé que si te dan más de 2 opciones, ya está la cosa complicada).</p>
+        <p>Quiero desearte todo lo mejor, no solo porque te lo mereces, sino porque mi mayor deseo es que siempre seas feliz.</p>
+        <p>Siempre encontrarás en mí un apoyo incondicional, un refugio donde puedas ser tú mismo, sin miedo a ser juzgado.</p>
+        <div class="center"><button class="btn next" data-next="anniversary">ver el futuro →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 PASSWORD -->
+  <section class="page" id="anniversary">
+    <div class="container">
+      <div class="story-card card center">
+        <div class="story-title">// secure_memory.exe</div>
+        <h2>Una memoria protegida.</h2>
+        <p>Hay una fecha que el sistema considera demasiado importante para dejarla expuesta.</p>
+        <div class="lock" id="lock">🔐</div>
+        <div class="muted">PISTA: el día que empezó nuestra historia.</div>
+        <div class="date-inputs">
+          <input id="day" maxlength="2" inputmode="numeric" placeholder="DD">
+          <span>/</span><input id="month" maxlength="2" inputmode="numeric" placeholder="MM">
+          <span>/</span><input id="year" maxlength="4" inputmode="numeric" placeholder="AAAA">
+        </div>
+        <button class="btn" id="unlock">🔓 DESBLOQUEAR</button>
+        <div id="passwordMsg" class="note"></div>
+        <button class="btn next hidden" id="afterUnlock" data-next="page9">continuar →</button>
+      </div>
+    </div>
+    <div class="heart-layer" id="burst"></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="page" id="page9">
+    <div class="container">
+      <div class="story-card card center">
+        <div class="story-title">// system.message</div>
+        <h2 class="glow-title">Una última cosa...</h2>
+        <p>Te amo con toda mi alma y mi corazón, José Antonio.</p>
+        <p>Estoy emocionada por todo lo que el futuro nos tiene preparado.</p>
+        <p>Gracias por cada risa, por cada mirada cómplice, por ser tú, con tus virtudes y tus imperfecciones.</p>
+        <p>Encajamos como dos piezas de un puzzle y espero que montemos un gran puzzle juntos de esos que no caben en la pared.</p>
+        <div class="center"><button class="btn next" data-next="puzzlePage">♡ continuar</button></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PUZZLE -->
+  <section class="page" id="puzzlePage">
+    <div class="container">
+      <div class="story-card card center">
+        <div class="chapter"><span>// love_puzzle.exe</span></div>
+        <h2 class="glow-title">Una última misión.</h2>
+        <p>Como buen futuro ingeniero informático, no podía dejarte salir sin resolver un pequeño bug. 😌</p>
+        <p>Ordena los números del <span class="pink">1 al 8</span>. El hueco vacío sirve para mover las piezas.</p>
+
+        <div class="puzzle-wrap">
+          <div class="puzzle" id="puzzle"></div>
+          <div class="puzzle-progress"><span id="puzzleProgress"></span></div>
+          <div class="puzzle-status" id="puzzleStatus">Compilación pendiente... 🧩</div>
+          <div class="success-badge" id="puzzleSuccess">✓ PUZZLE COMPILADO · TE AMO ❤️</div>
+          <button class="btn secondary" id="shufflePuzzle">🔀 mezclar de nuevo</button>
+          <button class="btn hidden" id="finishPuzzle">continuar →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="page final-page" id="final">
+    <div class="container center">
+      <div class="final-heart">❤️</div>
+      <div class="badge">// final_message</div>
+      <h1>Feliz cumpleaños,<br>mi vida.</h1>
+      <p class="subtitle">Que este sea uno de tantos nuevos capítulos juntos.</p>
+      <p class="lead">Con todo mi cariño (aunque muchas veces me cueste expresarlo),<br><strong class="pink">Mila.</strong></p>
+      <p class="note">Y sí... sigo apostando por nosotros. Siempre. ❤️</p>
+    </div>
+  </section>
+</main>
+
+<audio id="music" src="Lancelot.mp3" preload="auto" loop></audio>
+
+<script>
+/* ---------- CORAZONES ---------- */
+function spawnHearts(layerId, amount=18){
+  const layer=document.getElementById(layerId);
+  if(!layer)return;
+  function one(){
+    const h=document.createElement("span");
+    h.className="float-heart";
+    h.textContent=["♥","♡","❤","💗","💕"][Math.floor(Math.random()*5)];
+    h.style.left=Math.random()*100+"%";
+    h.style.setProperty("--dx",(Math.random()*180-90)+"px");
+    h.style.setProperty("--rot",(Math.random()*100-50)+"deg");
+    h.style.setProperty("--scale",(0.6+Math.random()*1.3).toFixed(2));
+    h.style.fontSize=(16+Math.random()*28)+"px";
+    h.style.animationDuration=(7+Math.random()*8)+"s";
+    layer.appendChild(h);
+    setTimeout(()=>h.remove(),16000);
+  }
+  for(let i=0;i<amount;i++)setTimeout(one,i*180);
+  return setInterval(one,650);
+}
+spawnHearts("startHearts",28);
+
+/* ---------- PANTALLA INICIAL ---------- */
+const ready=document.getElementById("readyScreen");
+const noBtn=document.getElementById("noBtn");
+const noHint=document.getElementById("noHint");
+
+function fleeNo(e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  const w=noBtn.offsetWidth,h=noBtn.offsetHeight;
+  const x=20+Math.random()*Math.max(20,window.innerWidth-w-40);
+  const y=20+Math.random()*Math.max(20,window.innerHeight-h-40);
+  noBtn.style.position="fixed";
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+  noHint.textContent=["¿Seguro? 👀","Los pañuelos pueden esperar.","Ese botón no te va a dejar pulsarlo 😌","Solo existe una respuesta correcta. ❤️"][Math.floor(Math.random()*4)];
+}
+["mouseenter","pointerdown","touchstart"].forEach(ev=>noBtn.addEventListener(ev,fleeNo,{passive:false}));
+
+function showOverlay(screen){
+  screen.classList.remove("hidden");
+  screen.style.display="flex";
+}
+function hideOverlay(screen){
+  screen.classList.add("hidden");
+  screen.style.display="none";
+}
+function transition(fn){
+  const wipe=document.getElementById("wipe");
+  wipe.classList.remove("run");void wipe.offsetWidth;wipe.classList.add("run");
+  setTimeout(fn,420);
+  setTimeout(()=>wipe.classList.remove("run"),950);
+}
+
+document.getElementById("yesBtn").onclick=()=>{
+  transition(()=>{
+    hideOverlay(ready);
+    showOverlay(document.getElementById("countdown"));
+    startCountdown();
+  });
+};
+
+/* ---------- CUENTA ATRÁS ---------- */
+let countdownStarted=false;
+function startCountdown(){
+  if(countdownStarted)return;
+  countdownStarted=true;
+  const target=new Date("2026-08-15T00:00:00+02:00").getTime();
+  const value=document.getElementById("countValue");
+  const msg=document.getElementById("countMessage");
+  function tick(){
+    const d=target-Date.now();
+    if(d<=0){
+      value.textContent="00:00:00:00";msg.textContent="Ha llegado tu día. ❤️";return;
+    }
+    const days=Math.floor(d/86400000);
+    const hours=Math.floor(d%86400000/3600000);
+    const mins=Math.floor(d%3600000/60000);
+    const secs=Math.floor(d%60000/1000);
+    value.textContent=`${String(days).padStart(2,"0")}:${String(hours).padStart(2,"0")}:${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
+  }
+  tick();setInterval(tick,1000);
+  spawnHearts("countHearts",14);
+}
+document.getElementById("enterPreview").onclick=()=>{
+  transition(()=>{
+    hideOverlay(document.getElementById("countdown"));
+    showOverlay(document.getElementById("welcome"));
+  });
+};
+
+/* ---------- ENTRADA + MÚSICA ---------- */
+const music=document.getElementById("music");
+document.getElementById("enterBtn").onclick=async()=>{
+  try{music.volume=.55;await music.play();}catch(e){}
+  hideOverlay(document.getElementById("welcome"));
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("app").style.display="block";
+  showPage("page1",false);
+};
+
+/* ---------- NAVEGACIÓN ÚNICA ---------- */
+let moving=false;
+function showPage(id,animate=true){
+  const target=document.getElementById(id);
+  if(!target)return;
+  const current=document.querySelector("#app .page.active");
+  if(current===target)return;
+
+  const change=()=>{
+    document.querySelectorAll("#app .page").forEach(p=>{
+      p.classList.remove("active","leaving");
+      p.style.display="none";
+    });
+    target.style.display="block";
+    target.classList.add("active");
+    target.scrollTop=0;
+    window.scrollTo(0,0);
+    moving=false;
+  };
+
+  if(!animate){change();return;}
+  if(moving)return;
+  moving=true;
+  transition(change);
+}
+
+document.querySelectorAll("#app .next").forEach(btn=>{
+  btn.addEventListener("click",e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    const id=btn.dataset.next;
+    if(id)showPage(id,true);
+  });
+});
+
+/* ---------- PERSEIDAS ---------- */
+function makeStars(){
+  const sky=document.getElementById("sky");
+  for(let i=0;i<100;i++){
+    const s=document.createElement("span");s.className="star";
+    s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";
+    s.style.animationDelay=Math.random()*2+"s";
+    sky.appendChild(s);
+  }
+}
+makeStars();
+setInterval(()=>{
+  const sky=document.getElementById("sky");
+  const s=document.createElement("span");s.className="shooting";
+  s.style.left=(55+Math.random()*40)+"%";s.style.top=(5+Math.random()*45)+"%";
+  sky.appendChild(s);setTimeout(()=>s.remove(),1400);
+},1700);
+
+/* ---------- CONTRASEÑA ---------- */
+const day=document.getElementById("day"),month=document.getElementById("month"),year=document.getElementById("year");
+[day,month,year].forEach((el,i)=>{
+  el.addEventListener("input",()=>{
+    el.value=el.value.replace(/\D/g,"");
+    if(el.value.length===el.maxLength && i<2)[month,year][i].focus();
+  });
+  el.addEventListener("keydown",e=>{if(e.key==="Enter")unlockMemory()});
+});
+function heartBurst(){
+  const layer=document.getElementById("burst");
+  for(let i=0;i<65;i++){
+    const h=document.createElement("span");h.className="float-heart";h.textContent=["♥","❤","💗","💕"][Math.floor(Math.random()*4)];
+    h.style.left="50%";h.style.bottom="45%";h.style.animationDuration=(1.2+Math.random()*1.5)+"s";
+    h.style.setProperty("--dx",(Math.random()*700-350)+"px");
+    h.style.setProperty("--rot",(Math.random()*360)+"deg");
+    h.style.setProperty("--scale",(0.5+Math.random()*1.3).toFixed(2));
+    layer.appendChild(h);setTimeout(()=>h.remove(),3000);
+  }
+}
+function unlockMemory(){
+  if(day.value+month.value+year.value==="11082024"){
+    document.getElementById("lock").textContent="🔓";
+    document.getElementById("passwordMsg").innerHTML="<span class='pink'>✓ ACCESO CONCEDIDO ❤️</span><br>11/08/2024 — la fecha en la que empezó nuestra historia.";
+    document.getElementById("unlock").disabled=true;
+    document.getElementById("afterUnlock").classList.remove("hidden");
+    heartBurst();
+  }else{
+    document.getElementById("passwordMsg").innerHTML="<span class='pink'>✕ ACCESO DENEGADO.</span><br>Piensa en el día que empezó todo. ❤️";
+  }
+}
+document.getElementById("unlock").onclick=unlockMemory;
+
+/* ---------- PUZZLE 8 ---------- */
+const puzzleEl=document.getElementById("puzzle");
+const puzzleStatus=document.getElementById("puzzleStatus");
+const puzzleProgress=document.getElementById("puzzleProgress");
+const puzzleSuccess=document.getElementById("puzzleSuccess");
+const shufflePuzzle=document.getElementById("shufflePuzzle");
+const finishPuzzle=document.getElementById("finishPuzzle");
+let puzzle=[1,2,3,4,5,6,7,8,0];
+const solved=[1,2,3,4,5,6,7,8,0];
+
+function puzzleSolved(){
+  return puzzle.every((v,i)=>v===solved[i]);
+}
+function renderPuzzle(){
+  puzzleEl.innerHTML="";
+  puzzle.forEach((v,i)=>{
+    const b=document.createElement("button");
+    b.className="tile"+(v===0?" empty":"");
+    b.textContent=v===0?"":v;
+    if(v!==0)b.onclick=()=>moveTile(i);
+    puzzleEl.appendChild(b);
+  });
+  const correct=puzzle.reduce((n,v,i)=>n+(v===solved[i]&&v!==0?1:0),0);
+  puzzleProgress.style.width=(correct/8*100)+"%";
+}
+function moveTile(i){
+  const empty=puzzle.indexOf(0);
+  const row=Math.floor(i/3),col=i%3;
+  const erow=Math.floor(empty/3),ecol=empty%3;
+  if(Math.abs(row-erow)+Math.abs(col-ecol)!==1)return;
+  [puzzle[i],puzzle[empty]]=[puzzle[empty],puzzle[i]];
+  renderPuzzle();
+  if(puzzleSolved()){
+    puzzleStatus.textContent="✓ Todo correcto. Eso sí que compila. ❤️";
+    puzzleSuccess.classList.add("show");
+    finishPuzzle.classList.remove("hidden");
+    shufflePuzzle.classList.add("hidden");
+    puzzleProgress.style.width="100%";
+    heartBurst();
+  }else{
+    const left=puzzle.filter((v,i)=>v!==0&&v!==solved[i]).length;
+    puzzleStatus.textContent=`${left} piezas fuera de sitio · debuggeando...`;
+  }
+}
+function shufflePuzzleBoard(){
+  // Start from solved state and make valid moves, guaranteeing solvability.
+  puzzle=[1,2,3,4,5,6,7,8,0];
+  let previous=-1;
+  for(let n=0;n<90;n++){
+    const empty=puzzle.indexOf(0);
+    const er=Math.floor(empty/3),ec=empty%3;
+    const choices=[];
+    for(let i=0;i<9;i++){
+      const r=Math.floor(i/3),c=i%3;
+      if(i!==previous && Math.abs(r-er)+Math.abs(c-ec)===1)choices.push(i);
+    }
+    const pick=choices[Math.floor(Math.random()*choices.length)];
+    [puzzle[pick],puzzle[empty]]=[puzzle[empty],puzzle[pick]];
+    previous=empty;
+  }
+  if(puzzleSolved())shufflePuzzleBoard();
+  puzzleStatus.textContent="Piezas mezcladas. Tu misión empieza ahora. 🧩";
+  puzzleSuccess.classList.remove("show");
+  finishPuzzle.classList.add("hidden");
+  shufflePuzzle.classList.remove("hidden");
+  renderPuzzle();
+}
+shufflePuzzle.onclick=shufflePuzzleBoard;
+finishPuzzle.onclick=()=>showPage("final",true);
+shufflePuzzleBoard();
+
+</script>
+</body>
+</html>
